@@ -238,6 +238,7 @@ body{margin:0}
 <div style="font-family: 'Great Vibes', cursive; font-size: 80px; line-height: 1.05; color: #9a1f30">Merry Christmas</div>
 <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 27px; letter-spacing: 0.04em; color: #17472f">From The Somers-Harris Family</div>
 <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.4; letter-spacing: 0.03em; color: #1d3a2c">David, Tamara, Hannah, Amy, Caleb, Karina, Sean, and Felicity</div>
+<div id="msg" style="text-wrap: balance; margin-top: 14px; max-width: 600px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 20px; line-height: 1.35; color: #9a1f30">Thank you for being a part of our family. We hope your Christmas is filled with hope and joy this year.</div>
 </div>
 
 <div id="verse" style="position: absolute; left: 0; right: 0; top: 972px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 50px; text-align: center">
@@ -250,22 +251,22 @@ body{margin:0}
 <script>
 (function(){
 var box=document.getElementById('box'),wrap=document.getElementById('wrap');
-var E=1424,EX=190,mode=null;
+var E=1424,EX=340,mode=null;
 function layout(portrait){
 if(mode===portrait)return;mode=portrait;var e=portrait?E:0,$=function(i){return document.getElementById(i)};
-var h=1050+e+(portrait?EX:0);document.body.classList.toggle('pt',portrait);
+var h=1050+e+(portrait?EX:80);document.body.classList.toggle('pt',portrait);
 $('root').style.height=h+'px';$('bg').setAttribute('height',h);$('bg').setAttribute('viewBox','0 0 750 '+h);
 $('skyrect').setAttribute('height',h);$('ground').setAttribute('transform','translate(0,'+e+')');
 $('plank').style.top=(650+e)+'px';
 $('cab').style.paddingTop=(portrait?'66px':'40px');$('hdr').style.fontSize=(portrait?'28px':'17px');$('hdr').style.top=(portrait?'20px':'15px');
 var a=$('sign').children,b=$('verse').children;
-a[0].style.fontSize=(portrait?'104px':'80px');a[1].style.fontSize=(portrait?'40px':'27px');a[2].style.fontSize=(portrait?'28px':'20px');
+a[0].style.fontSize=(portrait?'104px':'80px');a[1].style.fontSize=(portrait?'40px':'27px');a[2].style.fontSize=(portrait?'28px':'20px');a[3].style.fontSize=(portrait?'32px':'20px');a[3].style.marginTop=(portrait?'22px':'14px');a[3].style.maxWidth=(portrait?'640px':'600px');
 b[0].style.fontSize=(portrait?'32px':'21px');b[1].style.fontSize=(portrait?'22px':'15px');
-$('sign').style.top=(785+e)+'px';$('verse').style.top=(972+e+(portrait?95:0))+'px';
+$('sign').style.top=(785+e)+'px';$('verse').style.top=(972+e+(portrait?245:70))+'px';
 $('grid').style.gridTemplateColumns='repeat('+(portrait?2:4)+', minmax(0, 1fr))';
 document.querySelectorAll('.slot').forEach(function(sl){sl.style.height=(portrait?443:205)+'px';sl.style.perspective=(portrait?2800:1400)+'px';sl.style.setProperty('--open',portrait?'-90deg':'-100deg');});
 }
-function fit(){var portrait=window.innerHeight/window.innerWidth>1.45;layout(portrait);var H=1050+(portrait?E+EX:0);
+function fit(){var portrait=window.innerHeight/window.innerWidth>1.45;layout(portrait);var H=1050+(portrait?E+EX:80);
 var s=portrait?window.innerWidth/750:Math.min(window.innerWidth/750,window.innerHeight/1050);
 wrap.style.transform='scale('+s+')';wrap.style.height=H+'px';box.style.width=750*s+'px';box.style.height=H*s+'px';}
 fit();window.addEventListener('resize',fit);
