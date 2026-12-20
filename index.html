@@ -27,7 +27,7 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){.door,.shade,.cast,.glow,.pic{transition:none}}
 </style>
 
-<style>html{background:#0e1f3d}#wrap{width:750px;height:1050px;transform-origin:0 0}#box{overflow:hidden;margin:0 auto}</style>
+<style>html{background:#0e1f3d;height:100%}#wrap{width:750px;height:1050px;transform-origin:0 0}#box{overflow:hidden;margin:0 auto}</style>
 </head>
 <body>
 <div id="box"><div id="wrap">
@@ -250,7 +250,7 @@ body{margin:0}
 <script>
 (function(){
 var box=document.getElementById('box'),wrap=document.getElementById('wrap');
-function fit(){var s=Math.min(1,window.innerWidth/750);wrap.style.transform='scale('+s+')';box.style.width=750*s+'px';box.style.height=1050*s+'px';}
+function fit(){var s=Math.min(window.innerWidth/750,window.innerHeight/1050);wrap.style.transform='scale('+s+')';box.style.width=750*s+'px';box.style.height=1050*s+'px';}
 fit();window.addEventListener('resize',fit);
 function toggle(slot,open){
 slot.classList.toggle('is-open',open);
