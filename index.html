@@ -27,7 +27,7 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){.door,.shade,.cast,.glow,.pic{transition:none}}
 </style>
 
-<style>html{background:#0e1f3d;height:100%}#wrap{width:750px;height:1050px;transform-origin:0 0}#box{overflow:hidden;margin:0 auto}</style>
+<style>.pt .door svg{width:48px;height:48px}.pt .door span[style*="font-size: 50px"]{font-size:108px!important}.pt .door>div:first-child{gap:14px!important}html{background:#0e1f3d;height:100%}#wrap{width:750px;height:1050px;transform-origin:0 0}#box{overflow:hidden;margin:0 auto}</style>
 </head>
 <body>
 <div id="box"><div id="wrap">
@@ -61,7 +61,7 @@ body{margin:0}
 <circle cx="70" cy="780" r="3"/><circle cx="160" cy="900" r="2.5"/><circle cx="300" cy="960" r="3"/><circle cx="450" cy="1000" r="2.5"/>
 <circle cx="610" cy="940" r="3"/><circle cx="700" cy="1010" r="2.5"/><circle cx="40" cy="990" r="2.5"/><circle cx="540" cy="790" r="2.5"/>
 <circle cx="230" cy="760" r="2.5"/><circle cx="670" cy="760" r="3"/>
-</g></g>
+</g><rect x="0" y="1049" width="750" height="400" fill="#f2f7fb"/></g>
 <path d="M-10 30 Q 190 100 375 40 T 760 34" fill="none" stroke="#17472f" stroke-width="3"/>
 <g>
 <circle cx="40" cy="58" r="8" fill="#e8434f"/><circle cx="110" cy="80" r="8" fill="#f2c94c"/><circle cx="185" cy="88" r="8" fill="#4fb286"/>
@@ -74,9 +74,9 @@ body{margin:0}
 <div id="plank" style="position: absolute; left: 36px; top: 650px; width: 678px; height: 26px; border-radius: 4px; background: linear-gradient(180deg, #a06a3a, #6e4523 60%, #4a2c14); box-shadow: 0 10px 18px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)"></div>
 
 <div style="position: absolute; left: 50px; top: 160px; width: 650px; box-sizing: border-box; padding: 4px; background: linear-gradient(135deg, #f6dd8f, #b88a2e 40%, #f3d37a 60%, #9c7120); border-radius: 42px 42px 10px 10px; box-shadow: 0 16px 28px rgba(0,0,0,0.5)">
-<div style="position: relative; box-sizing: border-box; padding: 40px 18px 20px 18px; border-radius: 38px 38px 6px 6px; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.12), rgba(255,255,255,0) 60%), repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, rgba(0,0,0,0.035) 2px 4px), #7a1a28">
+<div id="cab" style="position: relative; box-sizing: border-box; padding: 40px 18px 20px 18px; border-radius: 38px 38px 6px 6px; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.12), rgba(255,255,255,0) 60%), repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, rgba(0,0,0,0.035) 2px 4px), #7a1a28">
 <div style="position: absolute; inset: 6px; border: 1px solid rgba(217,180,91,0.55); border-radius: 32px 32px 4px 4px; pointer-events: none"></div>
-<div style="position: absolute; left: 0; right: 0; top: 15px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: 0.32em; text-transform: uppercase; color: #f0cf7a">Christmas 2026</div>
+<div id="hdr" style="position: absolute; left: 0; right: 0; top: 15px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: 0.32em; text-transform: uppercase; color: #f0cf7a">Christmas 2026</div>
 <div id="grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
 <div class="slot " style="position: relative; height: 205px; perspective: 1400px; perspective-origin: 0% 50%">
 <div style="position: absolute; inset: 0; background: #f4d58d; overflow: hidden; border: 2px solid #6b4f1a; box-sizing: border-box">
@@ -250,16 +250,22 @@ body{margin:0}
 <script>
 (function(){
 var box=document.getElementById('box'),wrap=document.getElementById('wrap');
-var E=1398,mode=null;
+var E=1424,EX=190,mode=null;
 function layout(portrait){
 if(mode===portrait)return;mode=portrait;var e=portrait?E:0,$=function(i){return document.getElementById(i)};
-$('root').style.height=(1050+e)+'px';$('bg').setAttribute('height',1050+e);$('bg').setAttribute('viewBox','0 0 750 '+(1050+e));
-$('skyrect').setAttribute('height',1050+e);$('ground').setAttribute('transform','translate(0,'+e+')');
-$('plank').style.top=(650+e)+'px';$('sign').style.top=(785+e)+'px';$('verse').style.top=(972+e)+'px';
+var h=1050+e+(portrait?EX:0);document.body.classList.toggle('pt',portrait);
+$('root').style.height=h+'px';$('bg').setAttribute('height',h);$('bg').setAttribute('viewBox','0 0 750 '+h);
+$('skyrect').setAttribute('height',h);$('ground').setAttribute('transform','translate(0,'+e+')');
+$('plank').style.top=(650+e)+'px';
+$('cab').style.paddingTop=(portrait?'66px':'40px');$('hdr').style.fontSize=(portrait?'28px':'17px');$('hdr').style.top=(portrait?'20px':'15px');
+var a=$('sign').children,b=$('verse').children;
+a[0].style.fontSize=(portrait?'104px':'80px');a[1].style.fontSize=(portrait?'40px':'27px');a[2].style.fontSize=(portrait?'28px':'20px');
+b[0].style.fontSize=(portrait?'32px':'21px');b[1].style.fontSize=(portrait?'22px':'15px');
+$('sign').style.top=(785+e)+'px';$('verse').style.top=(972+e+(portrait?95:0))+'px';
 $('grid').style.gridTemplateColumns='repeat('+(portrait?2:4)+', minmax(0, 1fr))';
 document.querySelectorAll('.slot').forEach(function(sl){sl.style.height=(portrait?443:205)+'px';sl.style.perspective=(portrait?2800:1400)+'px';sl.style.setProperty('--open',portrait?'-90deg':'-100deg');});
 }
-function fit(){var portrait=window.innerHeight/window.innerWidth>1.45;layout(portrait);var H=1050+(portrait?E:0);
+function fit(){var portrait=window.innerHeight/window.innerWidth>1.45;layout(portrait);var H=1050+(portrait?E+EX:0);
 var s=portrait?window.innerWidth/750:Math.min(window.innerWidth/750,window.innerHeight/1050);
 wrap.style.transform='scale('+s+')';wrap.style.height=H+'px';box.style.width=750*s+'px';box.style.height=H*s+'px';}
 fit();window.addEventListener('resize',fit);
